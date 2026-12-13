@@ -1,4 +1,4 @@
-package net.hyper.silliestlib.mixin.client;
+package net.hyper.silliestlib.mixin.arm_pose_override;
 
 import net.hyper.silliestlib.content.item.ArmPoseOverrideItem;
 import net.minecraft.client.model.HumanoidModel;

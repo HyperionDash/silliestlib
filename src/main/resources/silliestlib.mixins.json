@@ -3,13 +3,13 @@
   "package": "net.hyper.silliestlib.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
-    "client.AvatarRendererMixin"
+    "arm_pose_override.AvatarRendererMixin"
   ],
   "mixins": [
-    "ItemMixin",
-    "ItemStackMixin",
-    "MobMixin",
-    "PlayerMixin"
+    "double_handed_item.ItemMixin",
+    "double_handed_item.ItemStackMixin",
+    "double_handed_item.MobMixin",
+    "sweeping_item.PlayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
