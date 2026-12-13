@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BannerPattern;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.material.Fluid;
 
@@ -38,8 +38,8 @@ public interface SilliestLibTagUtils {
     static TagKey<BlockEntityType<?>> createBlockEntityTypeTag(String id) {
         return createTagKey(Registries.BLOCK_ENTITY_TYPE, id);
     }
-    static TagKey<ConfiguredFeature<?, ?>> createConfiguredFeatureTag(String id) {
-        return createTagKey(Registries.CONFIGURED_FEATURE, id);
+    static TagKey<Feature> createConfiguredFeatureTag(String id) {
+        return createTagKey(Registries.FEATURE, id);
     }
     static TagKey<DamageType> createDamageTypeTag(String id) {
         return createTagKey(Registries.DAMAGE_TYPE, id);

@@ -13,13 +13,12 @@ import net.minecraft.world.item.trading.VillagerTrade;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.entity.BannerPattern;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.material.Fluid;
 
 import java.util.concurrent.CompletableFuture;
 
-@SuppressWarnings("NullableProblems")
 public abstract class SilliestLibTagsProvider {
     public static abstract class BannerPatternTagsProvider extends FabricTagsProvider<BannerPattern> {
         public BannerPatternTagsProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
@@ -51,9 +50,9 @@ public abstract class SilliestLibTagsProvider {
         }
         @Override protected abstract void addTags(HolderLookup.Provider registries);
     }
-    public static abstract class ConfiguredFeatureTagsProvider extends FabricTagsProvider<ConfiguredFeature<?, ?>> {
-        public ConfiguredFeatureTagsProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
-            super(output, Registries.CONFIGURED_FEATURE, registryLookupFuture);
+    public static abstract class FeatureTagsProvider extends FabricTagsProvider<Feature> {
+        public FeatureTagsProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
+            super(output, Registries.FEATURE, registryLookupFuture);
         }
         @Override protected abstract void addTags(HolderLookup.Provider registries);
     }

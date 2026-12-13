@@ -3,10 +3,10 @@
   "package": "net.hyper.silliestlib.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
-    "client.AvatarRendererMixin",
-    "client.PlayerItemInHandLayerMixin"
+    "client.AvatarRendererMixin"
   ],
   "mixins": [
+    "ItemMixin",
     "ItemStackMixin",
     "MobMixin",
     "PlayerMixin"

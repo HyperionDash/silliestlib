@@ -5,7 +5,6 @@ import com.mojang.blaze3d.platform.InputConstants;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
-import net.fabricmc.fabric.api.object.builder.v1.world.poi.PoiHelper;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.hyper.silliestlib.SilliestLib;
 import net.minecraft.ChatFormatting;
@@ -18,6 +17,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.network.chat.Component;
+import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
@@ -56,38 +56,39 @@ import net.minecraft.world.level.block.entity.BannerPattern;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
 
 import java.util.Optional;
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
 public interface SilliestLibRegUtils {
-    static Block regBlock(String id, Function<BlockBehaviour.Properties, Block> func, BlockBehaviour.Properties properties) {
-        return Registry.register(BuiltInRegistries.BLOCK, SilliestLib.cid(id), func.apply(properties.setId(createResourceKey(Registries.BLOCK, id))));
+    static Block regBlock(BlockItemId id, Function<BlockBehaviour.Properties, Block> func, BlockBehaviour.Properties properties) {
+        return Registry.register(BuiltInRegistries.BLOCK, id.block(), func.apply(properties.setId(id.block())));
     }
-    static Block regBlock(String id, Function<BlockBehaviour.Properties, Block> func) {
+    static Block regBlock(BlockItemId id, Function<BlockBehaviour.Properties, Block> func) {
         return regBlock(id, func, BlockBehaviour.Properties.of());
     }
-    static void addFlammableBlockFromExistingBlock(Block instance, Block block, Block baseBlock) {
-        int igniteOdds = FlammableBlockRegistry.getInstance(instance).get(baseBlock).getIgniteOdds();
-        int burnOdds = FlammableBlockRegistry.getInstance(instance).get(baseBlock).getBurnOdds();
-        FlammableBlockRegistry.getInstance(instance).add(block, igniteOdds, burnOdds);
-        SilliestLib.LOGGER.debug("igniteOdds({}) and burnOdds({}) for {} successfully copied from {}", igniteOdds, burnOdds, getBlockKey(baseBlock), getBlockKey(block));
+    static BlockItemId createBlockItemId(String blockName, String itemName) {
+        return BlockItemId.create(SilliestLib.cid(blockName), SilliestLib.cid(itemName));
     }
-    static void addFlammableBlockFromExistingBlock(Block block, Block baseBlock) {
-        addFlammableBlockFromExistingBlock(Blocks.FIRE, block, baseBlock);
+    static BlockItemId createBlockItemId(String name) {
+        return createBlockItemId(name, name);
     }
+
     static Item regItem(String id, Function<Item.Properties, Item> func, Item.Properties properties) {
         return Registry.register(BuiltInRegistries.ITEM, SilliestLib.cid(id), func.apply(properties.setId(createResourceKey(Registries.ITEM, id))));
     }
     static Item regItem(String id, Function<Item.Properties, Item> func) {
         return regItem(id, func, new Item.Properties());
     }
+
+    static Item regItem(ResourceKey<Item> id, Function<Item.Properties, Item> func, Item.Properties properties) {
+        return Registry.register(BuiltInRegistries.ITEM, id, func.apply(properties.setId(id)));
+    }
+
     static Item regBlockItem(String id, Function<Item.Properties, Item> func, Item.Properties properties) {
         return regItem(id, func, properties.useBlockDescriptionPrefix());
     }
@@ -153,9 +154,9 @@ public interface SilliestLibRegUtils {
     static VillagerProfession regVillagerProfession(String id, ResourceKey<PoiType> poi, SoundEvent sound, Int2ObjectMap<ResourceKey<TradeSet>> map) {
         return Registry.register(BuiltInRegistries.VILLAGER_PROFESSION, SilliestLib.cid(id), new VillagerProfession(Component.translatable("entity.minecraft.villager." + id), holder -> holder.is(poi), holder -> holder.is(poi), ImmutableSet.of(), ImmutableSet.of(), sound, map));
     }
-    static PoiType regPoiType(String id, int ticketCount, int searchDistance, Block... block) {
-        return PoiHelper.register(SilliestLib.cid(id), ticketCount, searchDistance, block);
-    }
+    //static PoiType regPoiType(String id, int ticketCount, int searchDistance, Block... block) {
+    //    return PoiHelper.register(SilliestLib.cid(id), ticketCount, searchDistance, block);
+    //}
     static ResourceKey<PoiType> regPoiTypeKey(String id) {
         return createResourceKey(Registries.POINT_OF_INTEREST_TYPE, id);
     }
@@ -180,12 +181,15 @@ public interface SilliestLibRegUtils {
     static void regPaintingVariant(final BootstrapContext<PaintingVariant> context, final ResourceKey<PaintingVariant> key, final int width, final int height, final boolean hasAuthor) {
         context.register(key, new PaintingVariant(width, height, key.identifier(), Optional.of(Component.translatable(key.identifier().toLanguageKey("painting", "title")).withStyle(ChatFormatting.YELLOW)), hasAuthor ? Optional.of(Component.translatable(key.identifier().toLanguageKey("painting", "author")).withStyle(ChatFormatting.GRAY)) : Optional.empty()));
     }
-    static Holder.Reference<TradeSet> regTradeSet(final BootstrapContext<TradeSet> context, final ResourceKey<TradeSet> resourceKey, final TagKey<VillagerTrade> tradeTag, final NumberProvider numberProvider) {
-        return context.register(resourceKey, new TradeSet(context.lookup(Registries.VILLAGER_TRADE).getOrThrow(tradeTag), numberProvider, false, Optional.of(resourceKey.identifier().withPrefix("trade_set/"))));
-    }
-    static Holder.Reference<TradeSet> regTradeSet(final BootstrapContext<TradeSet> context, final ResourceKey<TradeSet> resourceKey, final TagKey<VillagerTrade> tradeTag) {
-        return regTradeSet(context, resourceKey, tradeTag, ConstantValue.exactly(2.0F));
-    }
+    //static Holder.Reference<TradeSet> regTradeSet(final BootstrapContext<TradeSet> context, final ResourceKey<TradeSet> resourceKey, final TagKey<VillagerTrade> tradeTag, final NumberProvider numberProvider) {
+    //    return context.register(resourceKey, new TradeSet(context.lookup(Registries.VILLAGER_TRADE).getOrThrow(tradeTag), numberProvider, false, Optional.of(resourceKey.identifier().withPrefix("trade_set/"))));
+    //}
+    //static Holder.Reference<TradeSet> regTradeSet(final BootstrapContext<TradeSet> context, final ResourceKey<TradeSet> resourceKey, final TagKey<VillagerTrade> tradeTag) {
+    //    return regTradeSet(context, resourceKey, tradeTag, ConstantValue.exactly(2.0F));
+    //}
+
+
+
     static <T>ResourceKey <T> createResourceKey(ResourceKey<? extends Registry<T>> registry, String id) {
         return ResourceKey.create(registry, SilliestLib.cid(id));
     }
@@ -201,9 +205,6 @@ public interface SilliestLibRegUtils {
     static ResourceKey<BlockEntityType<?>> createBlockEntityTypeKey(String id) {
         return createResourceKey(Registries.BLOCK_ENTITY_TYPE, id);
     }
-    static ResourceKey<ConfiguredFeature<?, ?>> createConfiguredFeatureKey(String id) {
-        return createResourceKey(Registries.CONFIGURED_FEATURE, id);
-    }
     static ResourceKey<CreativeModeTab> createCreativeModeTabKey(String id) {
         return createResourceKey(Registries.CREATIVE_MODE_TAB, id);
     }
@@ -218,6 +219,9 @@ public interface SilliestLibRegUtils {
     }
     static ResourceKey<EntityType<?>> createEntityTypeKey(String id) {
         return createResourceKey(Registries.ENTITY_TYPE, id);
+    }
+    static ResourceKey<Feature> createFeatureKey(String id) {
+        return createResourceKey(Registries.FEATURE, id);
     }
     static ResourceKey<Fluid> createFluidKey(String id) {
         return createResourceKey(Registries.FLUID, id);
@@ -246,6 +250,9 @@ public interface SilliestLibRegUtils {
     static ResourceKey<VillagerTrade> createVillagerTradeKey(String id) {
         return createResourceKey(Registries.VILLAGER_TRADE, id);
     }
+
+
+
     static Identifier getBlockKey(Block block) {
         return BuiltInRegistries.BLOCK.getKey(block);
     }
@@ -257,5 +264,16 @@ public interface SilliestLibRegUtils {
     }
     static String getItemName(ItemLike itemLike) {
         return getItemKey(itemLike).getPath();
+    }
+
+
+    static void addFlammableBlockFromExistingBlock(Block instance, Block block, Block baseBlock) {
+        int igniteOdds = FlammableBlockRegistry.getInstance(instance).get(baseBlock).getIgniteOdds();
+        int burnOdds = FlammableBlockRegistry.getInstance(instance).get(baseBlock).getBurnOdds();
+        FlammableBlockRegistry.getInstance(instance).add(block, igniteOdds, burnOdds);
+        SilliestLib.LOGGER.debug("igniteOdds({}) and burnOdds({}) for {} successfully copied from {}", igniteOdds, burnOdds, getBlockKey(baseBlock), getBlockKey(block));
+    }
+    static void addFlammableBlockFromExistingBlock(Block block, Block baseBlock) {
+        addFlammableBlockFromExistingBlock(Blocks.FIRE, block, baseBlock);
     }
 }

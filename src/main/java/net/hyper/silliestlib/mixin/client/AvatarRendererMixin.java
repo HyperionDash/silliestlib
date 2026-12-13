@@ -1,7 +1,6 @@
 package net.hyper.silliestlib.mixin.client;
 
-import net.hyper.silliestlib.content.component.ArmPoseOverrideComponent;
-import net.hyper.silliestlib.init.SilliestLibDataComponents;
+import net.hyper.silliestlib.content.item.ArmPoseOverrideItem;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.world.InteractionHand;
@@ -15,14 +14,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(AvatarRenderer.class)
 public abstract class AvatarRendererMixin {
     @Inject(method = "getArmPose(Lnet/minecraft/world/entity/Avatar;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/client/model/HumanoidModel$ArmPose;", at = @At("TAIL"), cancellable = true)
-    private static void silliestlib$overrideArmPose(Avatar player, ItemStack stack, InteractionHand hand, CallbackInfoReturnable<HumanoidModel.ArmPose> cir) {
-        ItemStack mainHandItem = player.getMainHandItem();
-        ItemStack offhandItem = player.getOffhandItem();
-
-        if (mainHandItem.has(SilliestLibDataComponents.ARM_POSE_OVERRIDE)) {
-            cir.setReturnValue(ArmPoseOverrideComponent.getArmPoseOverrideData(mainHandItem).armPose());
-        } else if (offhandItem.has(SilliestLibDataComponents.ARM_POSE_OVERRIDE) && ArmPoseOverrideComponent.getArmPoseOverrideData(offhandItem).applyInOffhand()) {
-            cir.setReturnValue(ArmPoseOverrideComponent.getArmPoseOverrideData(offhandItem).armPose());
+    private static void silliestLib$overrideArmPose(Avatar avatar, ItemStack itemInHand, InteractionHand hand, CallbackInfoReturnable<HumanoidModel.ArmPose> cir) {
+        if (avatar.getOffhandItem().getItem() instanceof ArmPoseOverrideItem armPoseOverrideItem && armPoseOverrideItem.applyInOffhand()) {
+            cir.setReturnValue(armPoseOverrideItem.armPose());
+        } else if (avatar.getMainHandItem().getItem() instanceof ArmPoseOverrideItem armPoseOverrideItem) {
+            cir.setReturnValue(armPoseOverrideItem.armPose());
         }
     }
 }

@@ -17,19 +17,19 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(ItemStack.class)
 public class ItemStackMixin {
     @WrapOperation(method = "use", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/Item;use(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;"))
-    private InteractionResult silliestlib$wrapUse(Item instance, Level level, Player player, InteractionHand interactionHand, Operation<InteractionResult> original) {
+    private InteractionResult silliestLib$stopUse(Item instance, Level level, Player player, InteractionHand interactionHand, Operation<InteractionResult> original) {
         if (player.getMainHandItem().getItem() instanceof DoubleHandedItem doubleHandedItem) {
             return doubleHandedItem.overrideUse(level, player, interactionHand);
         } else return original.call(instance, level, player, interactionHand);
     }
     @WrapOperation(method = "useOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/Item;useOn(Lnet/minecraft/world/item/context/UseOnContext;)Lnet/minecraft/world/InteractionResult;"))
-    private InteractionResult silliestlib$wrapUseOn(Item instance, UseOnContext useOnContext, Operation<InteractionResult> original) {
+    private InteractionResult silliestLib$stopUseOn(Item instance, UseOnContext useOnContext, Operation<InteractionResult> original) {
         if (useOnContext.getPlayer().getMainHandItem().getItem() instanceof DoubleHandedItem doubleHandedItem) {
             return doubleHandedItem.overrideUseOn(useOnContext);
         } else return original.call(instance, useOnContext);
     }
     @WrapOperation(method = "interactLivingEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/Item;interactLivingEntity(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;"))
-    private InteractionResult silliestlib$wrapInteractLivingEntity(Item instance, ItemStack itemStack, Player player, LivingEntity target, InteractionHand type, Operation<InteractionResult> original) {
+    private InteractionResult silliestLib$stopInteractLivingEntity(Item instance, ItemStack itemStack, Player player, LivingEntity target, InteractionHand type, Operation<InteractionResult> original) {
         if (player.getMainHandItem().getItem() instanceof DoubleHandedItem doubleHandedItem) {
             return doubleHandedItem.overrideInteractLivingEntity(itemStack, player, target, type);
         } else return original.call(instance, itemStack, player, target, type);

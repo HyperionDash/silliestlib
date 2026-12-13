@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(Player.class)
 public class PlayerMixin {
     @WrapOperation(method = "isSweepAttack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;is(Lnet/minecraft/tags/TagKey;)Z"))
-    private boolean silliestlib$wrapIsSweepAttack(ItemStack instance, TagKey<?> tagKey, Operation<Boolean> original) {
+    private boolean silliestLib$addSweepingItems(ItemStack instance, TagKey<?> tagKey, Operation<Boolean> original) {
         return original.call(instance, tagKey) || instance.is(SilliestLibItemTags.CAN_SWEEP_ATTACK);
     }
 }
