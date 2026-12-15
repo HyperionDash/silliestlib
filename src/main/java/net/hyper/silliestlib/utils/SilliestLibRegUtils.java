@@ -239,8 +239,8 @@ public interface SilliestLibRegUtils {
     }
 
     // Creative Mode Tab
-    static CreativeModeTab regCreativeModeTab(String id, CreativeModeTab creativeModeTab) {
-        return Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, SilliestLib.cid(id), creativeModeTab);
+    static CreativeModeTab regCreativeModeTab(ResourceKey<CreativeModeTab> id, CreativeModeTab creativeModeTab) {
+        return Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id, creativeModeTab);
     }
     static ResourceKey<CreativeModeTab> createCreativeModeTabKey(String id) {
         return createResourceKey(Registries.CREATIVE_MODE_TAB, id);
@@ -496,8 +496,8 @@ public interface SilliestLibRegUtils {
     }
 
     // Mob Effect
-    static Holder<MobEffect> regMobEffect(String id, MobEffect effect) {
-        return Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, SilliestLib.cid(id), effect);
+    static Holder<MobEffect> regMobEffect(ResourceKey<MobEffect> id, MobEffect effect) {
+        return Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, id, effect);
     }
     static ResourceKey<MobEffect> createMobEffectKey(String id) {
         return createResourceKey(Registries.MOB_EFFECT, id);
