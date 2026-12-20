@@ -1,4 +1,4 @@
-package net.hyper.silliestlib.mixin.sweeping_item;
+package net.hyper.silliestlib.mixin.sweepingItem;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;

@@ -1,4 +1,4 @@
-package net.hyper.silliestlib.mixin.double_handed_item;
+package net.hyper.silliestlib.mixin.doubleHandedItem;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;

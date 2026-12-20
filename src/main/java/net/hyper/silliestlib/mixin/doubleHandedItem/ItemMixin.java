@@ -1,4 +1,4 @@
-package net.hyper.silliestlib.mixin.double_handed_item;
+package net.hyper.silliestlib.mixin.doubleHandedItem;
 
 import net.hyper.silliestlib.content.item.DoubleHandedItem;
 import net.minecraft.world.entity.LivingEntity;
