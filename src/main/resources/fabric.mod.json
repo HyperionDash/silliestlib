@@ -16,10 +16,10 @@
 	"icon": "assets/silliestlib/icon.png",
 	"environment": "*",	"entrypoints": {
 	"main": [
-		"net.hyper.silliestlib.SilliestLibMain"
+		"net.hyper.silliestlib.SilliestLib"
 	],
 	"client": [
-		"net.hyper.silliestlib.SilliestLibMain"
+		"net.hyper.silliestlib.SilliestLib"
 	]
 },
 	"mixins": [
