@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Minecraft.class)
 public abstract class MinecraftClientMixin {
     @Inject(method = "setLevel", at = @At("TAIL"))
-    public void joinWorld(ClientLevel level, CallbackInfo ci) {
+    public void silliestLib$joinWorld(ClientLevel level, CallbackInfo ci) {
         ClientTickDelayScheduler.run = true;
     }
 }
