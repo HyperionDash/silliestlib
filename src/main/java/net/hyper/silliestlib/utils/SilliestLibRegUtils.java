@@ -603,7 +603,7 @@ public interface SilliestLibRegUtils {
     }
 
     // Recipe Serializer
-    static RecipeSerializer<Recipe<?>> regRecipeSerializer(String id, RecipeSerializer<Recipe<?>> recipeSerializer) {
+    static <T extends Recipe<?>> RecipeSerializer<T> regRecipeSerializer(String id, RecipeSerializer<T> recipeSerializer) {
         return Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, SilliestLib.cid(id), recipeSerializer);
     }
     static ResourceKey<RecipeSerializer<?>> createRecipeSerializerKey(String id) {

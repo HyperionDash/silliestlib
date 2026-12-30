@@ -33,11 +33,7 @@ public enum OrderedDyeColor {
     public DyeColor getDyeColor() {
         return this.dyeColor;
     }
-
-    public static DyeColor toDyeColor(OrderedDyeColor orderedDyeColor) {
-        return orderedDyeColor.getDyeColor();
-    }
-    public static DyeColor toDyeColor(int id) {
+    public static DyeColor getDyeColor(int id) {
         for (OrderedDyeColor dyeColor : OrderedDyeColor.values()) {
             if (id == dyeColor.getId()) return dyeColor.getDyeColor();
         }

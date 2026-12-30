@@ -14,14 +14,15 @@
 	},
 	"license": "Silliest License",
 	"icon": "assets/silliestlib/icon.png",
-	"environment": "*",	"entrypoints": {
-	"main": [
-		"net.hyper.silliestlib.SilliestLib"
-	],
-	"client": [
-		"net.hyper.silliestlib.SilliestLib"
-	]
-},
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"net.hyper.silliestlib.SilliestLib"
+		],
+		"client": [
+			"net.hyper.silliestlib.SilliestLib"
+		]
+	},
 	"mixins": [
 		"silliestlib.mixins.json"
 	],
